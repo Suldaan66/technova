@@ -135,7 +135,7 @@ function openCommunity() {
   const list = document.getElementById("postsList");
   list.textContent = "Loading posts...";
 
-  const { data: posts, error } = await supabase
+  const { data: posts, error } = await supabaseClient
     .from("posts")
     .select("*")
     .order("created_at", { ascending: false });
@@ -152,7 +152,7 @@ function openCommunity() {
 
   const userIds = [...new Set(posts.map(post => post.user_id))];
 
-  const { data: profiles } = await supabase
+  const { data: profiles } = await supabaseClient
     .from("profiles")
     .select("id, username, full_name")
     .in("id", userIds);
@@ -184,14 +184,14 @@ async function createPost() {
     return;
   }
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user } } = await supabaseClient.auth.getUser();
 
   if (!user) {
     message("Please login to publish a post.");
     return;
   }
 
-  const { error } = await supabase
+  const { error } = await supabaseClient
     .from("posts")
     .insert({ user_id: user.id, content });
 
