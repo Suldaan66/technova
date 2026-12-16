@@ -37,6 +37,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #332a18}
   <div id="navigation">
     <button onclick="showSection('home')">Home</button>
     <button onclick="showSection('account')">Sign Up / Login</button>
+    <button onclick="openCommunity()">Community</button>
     <button id="logoutButton" class="hidden" onclick="logout()">Logout</button>
   </div>
 </header>
@@ -91,6 +92,21 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #332a18}
   </section>
 
   <div id="message"></div>
+  <section id="community" class="card hidden">
+  <h2>TECHNOVA Community</h2>
+  <p>Share your ideas with the TECHNOVA community.</p>
+
+  <textarea id="postContent" placeholder="What is on your mind?"></textarea>
+
+  <button onclick="createPost()">Publish Post</button>
+
+  <hr style="border-color:#40331a;margin:25px 0">
+
+  <h2>Latest Posts</h2>
+  <div id="postsList">
+    <p>Loading posts...</p>
+  </div>
+  </section>
 </main>
 
 <footer>© 2026 TECHNOVA. All Rights Reserved.</footer>
@@ -105,13 +121,97 @@ const supabaseClient = window.supabase.createClient(
 );
 
 function showSection(section) {
+  document.getElementById("profile").classList.add("hidden");
   document.getElementById("home").classList.add("hidden");
   document.getElementById("account").classList.add("hidden");
   document.getElementById("profile").classList.add("hidden");
   document.getElementById(section).classList.remove("hidden");
 }
-
+function openCommunity() {
+  showSection("community");
+  loadPosts();
+}
 function message(text) {
+  async function loadPosts() {
+  const list = document.getElementById("postsList");
+  list.textContent = "Loading posts...";
+
+  const { data: posts, error } = await supabaseClient
+    .from("posts")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!posts || posts.length === 0) {
+    list.textContent = "No posts yet. Be the first to share!";
+    return;
+  }
+
+  const ids = [...new Set(posts.map(post => post.user_id))];
+
+  const { data: profiles } = await supabaseClient
+    .from("profiles")
+    .select("id, username, full_name")
+    .in("id", ids);
+
+  const profileMap = new Map(
+    (profiles || []).map(profile => [profile.id, profile])
+  );
+
+  posts.forEach(post => {
+    const profile = profileMap.get(post.user_id) || {};
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const author = document.createElement("h3");
+    author.textContent = profile.username || profile.full_name || "TECHNOVA Member";
+
+    const content = document.createElement("p");
+    content.textContent = post.content;
+
+    const date = document.createElement("small");
+    date.textContent = new Date(post.created_at).toLocaleString();
+
+    card.append(author, content, date);
+    list.appendChild(card);
+  });
+}
+
+async function createPost() {
+  const content = document.getElementById("postContent").value.trim();
+
+  if (!content) {
+    message("Please write something first.");
+    return;
+  }
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    message("Please login before publishing.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("posts")
+    .insert({ user_id: user.id, content });
+
+  if (error) {
+    message(error.message);
+    return;
+  }
+
+  document.getElementById("postContent").value = "";
+  message("Your post has been published!");
+  await loadPosts();
+}
   document.getElementById("message").textContent = text;
 }
 
