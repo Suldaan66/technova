@@ -2,158 +2,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TECHNOVA - AI, Technology and Community">
-  <title>TECHNOVA | The Future Starts Here</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #080808;
-      color: #f5f5f5;
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      padding: 24px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #302719;
-    }
-
-    .logo {
-      color: #d6ad60;
-      font-size: 27px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    nav a {
-      color: #ddd;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    .tag {
-      color: #d6ad60;
-      letter-spacing: 4px;
-      font-size: 12px;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 8vw, 82px);
-      margin-bottom: 20px;
-    }
-
-    h1 span {
-      color: #d6ad60;
-    }
-
-    .hero p {
-      color: #aaa;
-      max-width: 560px;
-      line-height: 1.8;
-      margin-bottom: 30px;
-    }
-
-    .btn {
-      background: #d6ad60;
-      color: #080808;
-      padding: 15px 30px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .features {
-      padding: 65px 8%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: #141414;
-      border: 1px solid #302719;
-      padding: 30px;
-      border-radius: 12px;
-    }
-
-    .card h2 {
-      color: #d6ad60;
-      margin-bottom: 15px;
-    }
-
-    .card p {
-      color: #aaa;
-      line-height: 1.7;
-    }
-
-    footer {
-      border-top: 1px solid #302719;
-      text-align: center;
-      padding: 30px;
-      color: #888;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TECHNOVA - The Future Starts Here</title>
+<meta name="description" content="Discover AI, technology and a global community at TECHNOVA.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302719;background:#090909}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#d6ad60}
+nav{display:flex;gap:24px}
+nav a{color:#ccc;text-decoration:none;font-size:13px}
+nav a:hover{color:#e2bd72}
+.hero{min-height:620px;padding:65px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 80% 45%,#493318 0%,#17110a 30%,#080808 70%)}
+.tag{color:#d9b36b;letter-spacing:4px;font-size:11px;margin-bottom:25px}
+h1{font-size:clamp(43px,6vw,75px);line-height:1.08;margin-bottom:24px}
+h1 span{color:#d8b16b}
+.desc{color:#aaa;line-height:1.9;max-width:500px;margin-bottom:32px}
+.btn{display:inline-block;background:linear-gradient(120deg,#b78b43,#f1d28a);color:#100d08;padding:15px 27px;border-radius:4px;text-decoration:none;font-weight:bold}
+.visual{height:390px;display:flex;align-items:center;justify-content:center;position:relative}
+.orb{width:290px;height:290px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d18b,#a87932 28%,#34200d 60%,#090909 75%);box-shadow:0 0 70px #a8793260, inset -15px -20px 45px #000}
+.orb:after{content:"AI";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:100px;font-weight:900;color:#fff8df;text-shadow:0 0 30px #e4bd70}
+.ring{position:absolute;width:355px;height:355px;border:1px solid #d4a95880;border-radius:50%;transform:rotateX(65deg)}
+.section{padding:85px 7%;text-align:center}
+.eyebrow{color:#d5ad65;letter-spacing:4px;font-size:11px;margin-bottom:16px}
+.section h2{font-size:35px;margin-bottom:15px}
+.sub{color:#999;line-height:1.7;margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.card{background:linear-gradient(145deg,#19150f,#0e0e0e);border:1px solid #45351d;border-radius:12px;padding:30px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#d6ad60}
+.symbol{font-size:32px;margin-bottom:20px}
+.card h3{color:#e3bd77;margin-bottom:13px}
+.card p{color:#999;line-height:1.8;font-size:14px}
+.community{background:#15110b;border-top:1px solid #49391f;border-bottom:1px solid #49391f}
+footer{text-align:center;padding:35px;color:#888;font-size:13px}
+footer strong{color:#d6ad60}
+@media(max-width:700px){
+header{padding:0 5%;height:70px}
+.logo{font-size:20px}
+nav{gap:12px}
+nav a{font-size:11px}
+.hero{grid-template-columns:1fr;text-align:center;padding:65px 6%}
+.desc{margin-left:auto;margin-right:auto}
+.visual{height:280px}
+.orb{width:215px;height:215px}
+.orb:after{font-size:75px}
+.ring{width:260px;height:260px}
+.cards{grid-template-columns:1fr}
+.section{padding:65px 6%}
+}
+</style>
 </head>
 <body>
+<header>
+<div class="logo">TECHNOVA.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#explore">Explore</a>
+<a href="#community">Community</a>
+</nav>
+</header>
 
-  <header>
-    <div class="logo">TECHNOVA.</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#explore">Explore</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
+<section class="hero" id="home">
+<div>
+<div class="tag">AI • TECHNOLOGY • INNOVATION</div>
+<h1>The Future<br>Starts <span>Here.</span></h1>
+<p class="desc">Discover artificial intelligence, explore the latest technology and connect with a global community of innovators. Welcome to TECHNOVA.</p>
+<a href="#explore" class="btn">EXPLORE TECHNOVA →</a>
+</div>
+<div class="visual">
+<div class="ring"></div>
+<div class="orb"></div>
+</div>
+</section>
 
-  <section class="hero" id="home">
-    <div class="tag">AI • TECHNOLOGY • COMMUNITY</div>
-    <h1>The Future <span>Starts Here.</span></h1>
-    <p>
-      Discover artificial intelligence, explore new technology,
-      share your ideas and connect with a global community.
-    </p>
-    <a class="btn" href="#explore">Explore TECHNOVA</a>
-  </section>
+<section class="section" id="explore">
+<div class="eyebrow">DISCOVER THE POSSIBILITIES</div>
+<h2>Explore Our World</h2>
+<p class="sub">Technology brings us together. Innovation moves us forward.</p>
+<div class="cards">
+<div class="card">
+<div class="symbol">✦</div>
+<h3>AI Innovation</h3>
+<p>Discover artificial intelligence and explore the tools shaping tomorrow.</p>
+</div>
+<div class="card">
+<div class="symbol">⌘</div>
+<h3>Technology</h3>
+<p>Explore digital innovation, discoveries and the future of technology.</p>
+</div>
+<div class="card">
+<div class="symbol">◎</div>
+<h3>Community</h3>
+<p>Share your ideas, meet creative people and grow together.</p>
+</div>
+</div>
+</section>
 
-  <section class="features" id="explore">
-    <div class="card">
-      <h2>AI Innovation</h2>
-      <p>Discover the latest AI tools and intelligent technology.</p>
-    </div>
-    <div class="card">
-      <h2>Technology</h2>
-      <p>Explore digital innovation and the future of technology.</p>
-    </div>
-    <div class="card">
-      <h2>Community</h2>
-      <p>Connect with people and share ideas with the world.</p>
-    </div>
-  </section>
+<section class="section community" id="community">
+<div class="eyebrow">JOIN THE MOVEMENT</div>
+<h2>Be Part of the Future.</h2>
+<p class="sub">A world of ideas, technology and opportunities awaits you.</p>
+<a class="btn" href="mailto:hello@technova.example">GET IN TOUCH →</a>
+</section>
 
-  <footer id="about">
-    © 2026 TECHNOVA. All rights reserved.
-  </footer>
-
+<footer>© 2026 <strong>TECHNOVA</strong>. All rights reserved.</footer>
 </body>
 </html>
