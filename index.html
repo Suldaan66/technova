@@ -6,23 +6,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TECHNOVA - The Future Starts Here</title>
 <meta name="description" content="Discover AI, technology and a global community at TECHNOVA.">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:#080808;color:#fff;font-family:Arial,sans-serif}
-header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302719;background:#090909}
+header{min-height:78px;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #302719;background:#090909}
 .logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#d6ad60}
-nav{display:flex;gap:24px}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 nav a{color:#ccc;text-decoration:none;font-size:13px}
 nav a:hover{color:#e2bd72}
-.hero{min-height:620px;padding:65px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 80% 45%,#493318 0%,#17110a 30%,#080808 70%)}
+.btn{display:inline-block;background:linear-gradient(120deg,#b78b43,#f1d28a);color:#100d08;padding:13px 22px;border:0;border-radius:4px;text-decoration:none;font-weight:bold;cursor:pointer}
+.btn-outline{background:transparent;color:#e3bd77;border:1px solid #b78b43}
+.hero{min-height:600px;padding:65px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 80% 45%,#493318 0%,#17110a 30%,#080808 70%)}
 .tag{color:#d9b36b;letter-spacing:4px;font-size:11px;margin-bottom:25px}
 h1{font-size:clamp(43px,6vw,75px);line-height:1.08;margin-bottom:24px}
 h1 span{color:#d8b16b}
 .desc{color:#aaa;line-height:1.9;max-width:500px;margin-bottom:32px}
-.btn{display:inline-block;background:linear-gradient(120deg,#b78b43,#f1d28a);color:#100d08;padding:15px 27px;border-radius:4px;text-decoration:none;font-weight:bold}
 .visual{height:390px;display:flex;align-items:center;justify-content:center;position:relative}
-.orb{width:290px;height:290px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d18b,#a87932 28%,#34200d 60%,#090909 75%);box-shadow:0 0 70px #a8793260, inset -15px -20px 45px #000}
+.orb{width:290px;height:290px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d18b,#a87932 28%,#34200d 60%,#090909 75%);box-shadow:0 0 70px #a8793260,inset -15px -20px 45px #000}
 .orb:after{content:"AI";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:100px;font-weight:900;color:#fff8df;text-shadow:0 0 30px #e4bd70}
 .ring{position:absolute;width:355px;height:355px;border:1px solid #d4a95880;border-radius:50%;transform:rotateX(65deg)}
 .section{padding:85px 7%;text-align:center}
@@ -30,19 +32,29 @@ h1 span{color:#d8b16b}
 .section h2{font-size:35px;margin-bottom:15px}
 .sub{color:#999;line-height:1.7;margin-bottom:40px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
-.card{background:linear-gradient(145deg,#19150f,#0e0e0e);border:1px solid #45351d;border-radius:12px;padding:30px;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:#d6ad60}
+.card{background:linear-gradient(145deg,#19150f,#0e0e0e);border:1px solid #45351d;border-radius:12px;padding:30px}
 .symbol{font-size:32px;margin-bottom:20px}
 .card h3{color:#e3bd77;margin-bottom:13px}
 .card p{color:#999;line-height:1.8;font-size:14px}
 .community{background:#15110b;border-top:1px solid #49391f;border-bottom:1px solid #49391f}
 footer{text-align:center;padding:35px;color:#888;font-size:13px}
 footer strong{color:#d6ad60}
+
+/* Account window */
+#accountBox{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:18px}
+.account-panel{width:100%;max-width:420px;background:#15110b;border:1px solid #b78b43;border-radius:12px;padding:28px}
+.account-panel h2{color:#e3bd77;margin-bottom:18px}
+.account-panel input{width:100%;padding:14px;margin:8px 0 14px;background:#080808;color:white;border:1px solid #594322;border-radius:5px}
+.account-panel button{width:100%;margin-top:10px}
+#message{color:#e3bd77;font-size:13px;line-height:1.6;margin-top:15px}
+.close{float:right;color:#fff;background:none;border:0;font-size:25px;cursor:pointer}
+#userArea{color:#e3bd77;font-size:13px}
+
 @media(max-width:700px){
-header{padding:0 5%;height:70px}
+header{padding:15px 5%}
 .logo{font-size:20px}
 nav{gap:12px}
-nav a{font-size:11px}
+nav a{font-size:12px}
 .hero{grid-template-columns:1fr;text-align:center;padding:65px 6%}
 .desc{margin-left:auto;margin-right:auto}
 .visual{height:280px}
@@ -54,6 +66,7 @@ nav a{font-size:11px}
 }
 </style>
 </head>
+
 <body>
 <header>
 <div class="logo">TECHNOVA.</div>
@@ -61,7 +74,10 @@ nav a{font-size:11px}
 <a href="#home">Home</a>
 <a href="#explore">Explore</a>
 <a href="#community">Community</a>
+<button class="btn" onclick="openAccount('signup')">Sign Up</button>
+<button class="btn btn-outline" onclick="openAccount('login')">Login</button>
 </nav>
+<div id="userArea"></div>
 </header>
 
 <section class="hero" id="home">
@@ -104,9 +120,110 @@ nav a{font-size:11px}
 <div class="eyebrow">JOIN THE MOVEMENT</div>
 <h2>Be Part of the Future.</h2>
 <p class="sub">A world of ideas, technology and opportunities awaits you.</p>
-<a class="btn" href="mailto:hello@technova.example">GET IN TOUCH →</a>
+<button class="btn" onclick="openAccount('signup')">JOIN TECHNOVA →</button>
 </section>
 
 <footer>© 2026 <strong>TECHNOVA</strong>. All rights reserved.</footer>
+
+<div id="accountBox">
+<div class="account-panel">
+<button class="close" onclick="closeAccount()">×</button>
+<h2 id="formTitle">Create your account</h2>
+<form id="authForm">
+<label>Email address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+<label>Password</label>
+<input id="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+<button class="btn" id="submitButton" type="submit">Create Account</button>
+</form>
+<p id="message"></p>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://eeytfghjvbrrtodlujki.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gRMFWoWK3h3x6Q-IUPQNSA_tVP9OBvf";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentMode = "signup";
+
+function openAccount(mode) {
+  currentMode = mode;
+  document.getElementById("accountBox").style.display = "flex";
+  document.getElementById("formTitle").textContent =
+    mode === "signup" ? "Create your account" : "Welcome back";
+  document.getElementById("submitButton").textContent =
+    mode === "signup" ? "Create Account" : "Login";
+  document.getElementById("message").textContent = "";
+}
+
+function closeAccount() {
+  document.getElementById("accountBox").style.display = "none";
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  const submitButton = document.getElementById("submitButton");
+
+  submitButton.disabled = true;
+  message.textContent = "Please wait...";
+
+  let result;
+
+  if (currentMode === "signup") {
+    result = await supabaseClient.auth.signUp({ email, password });
+  } else {
+    result = await supabaseClient.auth.signInWithPassword({ email, password });
+  }
+
+  submitButton.disabled = false;
+
+  if (result.error) {
+    message.textContent = result.error.message;
+    return;
+  }
+
+  if (currentMode === "signup") {
+    message.textContent = "Account created. Please check your email to confirm your account.";
+  } else {
+    message.textContent = "Login successful!";
+    closeAccount();
+  }
+});
+
+async function updateUserArea() {
+  const { data } = await supabaseClient.auth.getUser();
+  const area = document.getElementById("userArea");
+
+  if (data.user) {
+    area.textContent = "Logged in: " + data.user.email + " ";
+    const logout = document.createElement("button");
+    logout.textContent = "Logout";
+    logout.className = "btn btn-outline";
+    logout.onclick = async function() {
+      await supabaseClient.auth.signOut();
+      location.reload();
+    };
+    area.appendChild(logout);
+  } else {
+    area.textContent = "";
+  }
+}
+
+supabaseClient.auth.onAuthStateChange(() => {
+  updateUserArea();
+});
+
+updateUserArea();
+</script>
 </body>
 </html>
