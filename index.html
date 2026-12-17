@@ -183,6 +183,15 @@ function openCommunity() {
 } else {
   article.append(author, content);
     }
+    const likeButton = document.createElement("button");
+likeButton.textContent = "❤️ Like";
+likeButton.onclick = () => toggleLike(post.id);
+article.appendChild(likeButton);
+
+const commentButton = document.createElement("button");
+commentButton.textContent = "💬 Comment";
+commentButton.onclick = () => addComment(post.id);
+article.appendChild(commentButton);
     list.appendChild(article);
   });
 }
@@ -240,6 +249,63 @@ const { error } = await supabaseClient
 }
 
 function message(text) {
+  async function toggleLike(postId) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    message("Please login first.");
+    return;
+  }
+
+  const { data: existing } = await supabaseClient
+    .from("likes")
+    .select("id")
+    .eq("post_id", postId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (existing) {
+    await supabaseClient
+      .from("likes")
+      .delete()
+      .eq("id", existing.id);
+  } else {
+    await supabaseClient
+      .from("likes")
+      .insert({ post_id: postId, user_id: user.id });
+  }
+
+  loadPosts();
+}
+
+async function addComment(postId) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    message("Please login first.");
+    return;
+  }
+
+  const content = prompt("Write your comment:");
+
+  if (!content || !content.trim()) return;
+
+  const { error } = await supabaseClient
+    .from("comments")
+    .insert({
+      post_id: postId,
+      user_id: user.id,
+      content: content.trim()
+    });
+
+  if (error) {
+    message(error.message);
+    return;
+  }
+
+  message("Comment added successfully!");
+  loadPosts();
+}
   document.getElementById("message").textContent = text;
 }
 
