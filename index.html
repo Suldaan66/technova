@@ -193,6 +193,10 @@ commentButton.textContent = "💬 Comment";
 commentButton.onclick = () => addComment(post.id);
 article.appendChild(commentButton);
     list.appendChild(article);
+    const { count: likeCount } = await supabaseClient.from("likes").select("*", { count: "exact", head: true }).eq("post_id", post.id);
+    const likeCountText = document.createElement("p");
+likeCountText.textContent = `❤️ ${likeCount || 0} Likes`;
+article.appendChild(likeCountText);
   });
 }
 
