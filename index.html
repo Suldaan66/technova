@@ -249,6 +249,10 @@ const { error } = await supabaseClient
 }
 
 function message(text) {
+  document.getElementById("message").textContent = text;
+}
+  document.getElementById("message").textContent = text;
+}
   async function toggleLike(postId) {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
@@ -306,8 +310,7 @@ async function addComment(postId) {
   message("Comment added successfully!");
   loadPosts();
 }
-  document.getElementById("message").textContent = text;
-}
+
 
 async function signup() {
   const name = document.getElementById("signupName").value.trim();
