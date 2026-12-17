@@ -97,6 +97,7 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #332a18}
   <p>Share your ideas with the TECHNOVA community.</p>
 
   <textarea id="postContent" placeholder="What is on your mind?"></textarea>
+    <input type="file" id="postImage" accept="image/*">
 
   <button onclick="createPost()">Publish Post</button>
 
@@ -171,13 +172,24 @@ function openCommunity() {
     const content = document.createElement("p");
     content.textContent = post.content;
 
-    article.append(author, content);
+    if (post.image_url) {
+  const img = document.createElement("img");
+  img.src = post.image_url;
+  img.alt = "Post image";
+  img.style.maxWidth = "100%";
+  img.style.borderRadius = "10px";
+  img.style.marginTop = "10px";
+  article.append(author, content, img);
+} else {
+  article.append(author, content);
+    }
     list.appendChild(article);
   });
 }
 
 async function createPost() {
   const content = document.getElementById("postContent").value.trim();
+  const imageFile = document.getElementById("postImage").files[0];
 
   if (!content) {
     message("Please write something first.");
@@ -192,8 +204,29 @@ async function createPost() {
   }
 
   const { error } = await supabaseClient
+    let imageUrl = null;
+
+if (imageFile) {
+  const fileExt = imageFile.name.split(".").pop();
+  const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+
+  const { error: uploadError } = await supabaseClient.storage
+    .from("technova-images")
+    .upload(fileName, imageFile);
+
+  if (uploadError) {
+    message(uploadError.message);
+    return;
+  }
+
+  const { data } = supabaseClient.storage
+    .from("technova-images")
+    .getPublicUrl(fileName);
+
+  imageUrl = data.publicUrl;
+}
     .from("posts")
-    .insert({ user_id: user.id, content });
+    .insert({ user_id: user.id, content, image_url: imageUrl });
 
   if (error) {
     message(error.message);
