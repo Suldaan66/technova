@@ -160,7 +160,7 @@ function openCommunity() {
 
   list.innerHTML = "";
 
-  posts.forEach(post => {
+  for (const post of posts) {
     const profile = profiles?.find(p => p.id === post.user_id);
     const article = document.createElement("div");
     article.className = "card";
@@ -197,7 +197,7 @@ article.appendChild(commentButton);
     const likeCountText = document.createElement("p");
 likeCountText.textContent = `❤️ ${likeCount || 0} Likes`;
 article.appendChild(likeCountText);
-  });
+  }
 }
 
 async function createPost() {
