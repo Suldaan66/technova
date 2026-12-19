@@ -1,475 +1,1100 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECHNOVA | Premium Technology</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3b3016;flex-wrap:wrap;gap:12px}
-.logo{font-size:25px;font-weight:bold;color:#d6ad50;letter-spacing:2px}
-button{background:#d6ad50;color:#080808;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
-button:hover{background:#f3d17b}
-.outline{background:transparent;color:#d6ad50;border:1px solid #d6ad50}
-main{max-width:950px;margin:45px auto;padding:20px}
-.hero{text-align:center;padding:55px 15px}
-h1{font-size:42px;color:#e3bd65}
-h2{color:#e3bd65}
-p{color:#bdbdbd;line-height:1.7}
-.card{background:#111;border:1px solid #40331a;border-radius:14px;padding:25px;margin:20px 0}
-input,textarea{width:100%;padding:14px;margin:8px 0 16px;background:#080808;color:white;border:1px solid #554522;border-radius:7px}
-textarea{min-height:90px;resize:vertical}
-label{color:#d6ad50}
-.hidden{display:none!important}
-#message{padding:12px;color:#e3bd65}
-.profile-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.avatar{width:85px;height:85px;border-radius:50%;object-fit:cover;border:2px solid #d6ad50;background:#222}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #332a18}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHNOVA. — The Future Starts Here.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-black: #040404;
+      --bg-dark: #0a0a0c;
+      --gold: #f6c445;
+      --gold-bright: #ffd35c;
+      --gold-deep: #c98e12;
+      --gold-glow: rgba(246, 196, 69, 0.35);
+      --text-white: #ffffff;
+      --text-muted: #b5b5be;
+      --glass-bg: rgba(14, 14, 18, 0.62);
+      --glass-border: rgba(246, 196, 69, 0.22);
+      --cyan-glow: #38bdf8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: "Inter", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Background Canvas for floating golden particles */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 76% 42%, rgba(246, 196, 69, 0.14), transparent 36%),
+        radial-gradient(circle at 18% 20%, rgba(246, 196, 69, 0.05), transparent 40%),
+        linear-gradient(180deg, #030304 0%, #060608 70%, #040405 100%);
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    header {
+      width: 100%;
+      padding: 20px 6%;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, rgba(4, 4, 4, 0.92) 0%, rgba(4, 4, 4, 0.55) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-text span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #d6d6dc;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: all 0.28s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-links a.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #111111;
+      font-weight: 600;
+      box-shadow: 0 0 22px rgba(246, 196, 69, 0.35);
+    }
+
+    .btn-join {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(246, 196, 69, 0.06);
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .btn-join:hover {
+      background: var(--gold);
+      color: #0b0b0c;
+      box-shadow: 0 0 24px rgba(246, 196, 69, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(246, 196, 69, 0.4);
+      color: var(--gold);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* ---------------- HERO SECTION ---------------- */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 6% 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+      position: relative;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.8rem, 5.2vw, 4.65rem);
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .hero-title .gold {
+      color: var(--gold);
+      display: block;
+      text-shadow: 0 0 34px rgba(246, 196, 69, 0.22);
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #d0d0d8;
+      max-width: 490px;
+      margin-bottom: 34px;
+    }
+
+    .btn-explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #0b0b0c;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(246, 196, 69, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(246, 196, 69, 0.45);
+    }
+
+    /* ---------------- HERO VISUAL ---------------- */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 430px;
+    }
+
+    /* Glowing golden circular halo */
+    .gold-halo {
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      border: 2px solid rgba(246, 196, 69, 0.78);
+      box-shadow:
+        0 0 42px rgba(246, 196, 69, 0.38),
+        inset 0 0 42px rgba(246, 196, 69, 0.22);
+      background: radial-gradient(circle, rgba(246, 196, 69, 0.14) 0%, rgba(246, 196, 69, 0.02) 56%, transparent 72%);
+      animation: pulseHalo 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.03);
+        opacity: 1;
+      }
+    }
+
+    /* City skyline silhouette */
+    .skyline {
+      position: absolute;
+      bottom: -8px;
+      left: -18%;
+      right: -10%;
+      height: 180px;
+      z-index: 1;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Cybernetic AI profile illustration */
+    .ai-figure {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 430px;
+      filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.85));
+      animation: floatBot 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBot {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* ---------------- FEATURE CARDS ---------------- */
+    .features-section {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 6% 42px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(246, 196, 69, 0.1), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(246, 196, 69, 0.65);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(246, 196, 69, 0.16);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(246, 196, 69, 0.1);
+      border: 1px solid rgba(246, 196, 69, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .feature-text h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .feature-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feature-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 196, 69, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: all 0.28s ease;
+    }
+
+    .feature-card:hover .feature-arrow {
+      background: var(--gold);
+      color: #090909;
+      transform: translateX(3px);
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    footer {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 6% 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .footer-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(246, 196, 69, 0.55));
+    }
+
+    .footer-line.right {
+      background: linear-gradient(90deg, rgba(246, 196, 69, 0.55), transparent);
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: #9e9ea8;
+      white-space: nowrap;
+    }
+
+    .footer-copy span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .socials a {
+      color: #b8b8c2;
+      transition: all 0.25s ease;
+      display: inline-flex;
+    }
+
+    .socials a:hover {
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .socials .divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ---------------- MODALS ---------------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: #0d0d10;
+      border: 1px solid rgba(246, 196, 69, 0.35);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      position: relative;
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: transparent;
+      border: none;
+      color: #9e9ea8;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--gold);
+    }
+
+    .modal-box h2 {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--gold);
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      color: #c9c9d2;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: #a9a9b3;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141419;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(246, 196, 69, 0.16);
+    }
+
+    .modal-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #0b0b0c;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .modal-success {
+      display: none;
+      color: #4ade80;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 32px;
+      }
+
+      .eyebrow {
+        justify-content: center;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .gold-halo {
+        width: 340px;
+        height: 340px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(8, 8, 10, 0.97);
+        border-bottom: 1px solid rgba(246, 196, 69, 0.2);
+        flex-direction: column;
+        padding: 18px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .btn-join {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-line {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <canvas id="particles-canvas"></canvas>
 
-<header>
-  <div class="logo">TECHNOVA</div>
-  <div id="navigation">
-    <button onclick="showSection('home')">Home</button>
-    <button onclick="showSection('account')">Sign Up / Login</button>
-    <button onclick="openCommunity()">Community</button>
-    <button id="logoutButton" class="hidden" onclick="logout()">Logout</button>
-  </div>
-</header>
+  <div class="page-wrapper">
+    <!-- NAVBAR -->
+    <header>
+      <nav class="nav-container">
+        <a href="#home" class="brand">
+          <!-- Custom Geometric Gold "T" Emblem -->
+          <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 14L18 8H46L56 14L50 24H37V52L32 56L27 52V24H14L8 14Z" fill="url(#goldGrad)" />
+            <path d="M18 14H46L43 20H34V48L32 50L30 48V20H21L18 14Z" fill="#09090b" opacity="0.28" />
+            <defs>
+              <linearGradient id="goldGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFD86B" />
+                <stop offset="1" stop-color="#C98E12" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-text">TECH<span>NOVA.</span></span>
+        </a>
 
-<main>
-  <section id="home" class="hero">
-    <h1>WELCOME TO TECHNOVA</h1>
-    <p>Discover the future of Artificial Intelligence, Technology and Innovation.</p>
-    <button onclick="showSection('account')">Create Your Account</button>
-  </section>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#community">Community</a></li>
+        </ul>
 
-  <section id="account" class="card hidden">
-    <h2>Create Your Account</h2>
-    <label>Full Name</label>
-    <input id="signupName" placeholder="Your full name">
-    <label>Email</label>
-    <input id="signupEmail" type="email" placeholder="Your email">
-    <label>Password</label>
-    <input id="signupPassword" type="password" placeholder="Create a password">
-    <button onclick="signup()">Sign Up</button>
+        <button class="btn-join" id="openJoinModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+          </svg>
+          Join Us
+        </button>
 
-    <hr style="border-color:#40331a;margin:25px 0">
-    <h2>Login</h2>
-    <label>Email</label>
-    <input id="loginEmail" type="email" placeholder="Your email">
-    <label>Password</label>
-    <input id="loginPassword" type="password" placeholder="Your password">
-    <button onclick="login()">Login</button>
-  </section>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </nav>
+    </header>
 
-  <section id="profile" class="card hidden">
-    <h2>My TECHNOVA Profile</h2>
-    <div class="profile-head">
-      <img id="avatar" class="avatar" src="https://placehold.co/100x100/111111/d6ad50?text=TN" alt="Profile photo">
-      <div>
-        <h2 id="displayName">My Profile</h2>
-        <p id="displayEmail"></p>
+    <!-- MAIN CONTENT -->
+    <main id="home">
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">AI &bull; TECHNOLOGY &bull; COMMUNITY</div>
+          <h1 class="hero-title">
+            The Future
+            <span class="gold">Starts Here.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Discover artificial intelligence, explore new technology, share your ideas and connect with a global community.
+          </p>
+          <button class="btn-explore" id="exploreBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.13 22.19l-1.63-3.83c1.57-.58 3.04-1.36 4.4-2.27l-2.77 6.1zM5.64 12.5l-3.83-1.63 6.1-2.77c-.91 1.36-1.69 2.83-2.27 4.4zM21.61 2.39c-.99-.99-5.82.06-9.84 4.08-1.91 1.91-3.36 3.96-4.38 5.99l4.15 4.15c2.03-1.02 4.08-2.47 5.99-4.38 4.02-4.02 5.07-8.85 4.08-9.84zm-7.33 7.33a1.5 1.5 0 112.12-2.12 1.5 1.5 0 01-2.12 2.12z" />
+            </svg>
+            Explore TECHNOVA
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-visual">
+          <div class="gold-halo"></div>
+
+          <!-- Futuristic City Skyline Silhouette -->
+          <svg class="skyline" viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 180V145H25V120H50V145H68V95H82V75H98V95H110V135H130V105H158V140H176V65H186V40H194V65H210V125H230V100H252V18H264V18V100H278V125H296V80H328V120H350V90H382V130H410V55H435V125H460V105H495V138H520V88H555V142H600V180H0Z"
+              fill="url(#cityGrad)"
+            />
+            <line x1="0" y1="176" x2="600" y2="176" stroke="#f6c445" stroke-width="2" opacity="0.65" />
+            <defs>
+              <linearGradient id="cityGrad" x1="300" y1="18" x2="300" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f6c445" stop-opacity="0.32" />
+                <stop offset="1" stop-color="#050506" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Stylized Cybernetic AI Profile -->
+          <svg class="ai-figure" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Shoulder & Torso -->
+            <path d="M238 415C242 355 270 302 318 286L388 308L405 415H238Z" fill="url(#metalBody)" stroke="#f6c445" stroke-opacity="0.4" stroke-width="1.5" />
+            <!-- Neck -->
+            <path d="M242 252L295 245L310 308L252 318L242 252Z" fill="#181920" stroke="#f6c445" stroke-opacity="0.3" />
+            <path d="M250 272H296M252 288H300M254 304H304" stroke="#f6c445" stroke-opacity="0.45" stroke-width="2" />
+
+            <!-- Head Profile -->
+            <path
+              d="M204 82C258 64 328 96 346 164C358 208 338 256 296 270L246 276C222 276 206 266 196 248L188 228L168 214L184 190L180 158C178 124 188 90 204 82Z"
+              fill="url(#headShell)"
+              stroke="#e5e7eb"
+              stroke-opacity="0.35"
+              stroke-width="1.5"
+            />
+
+            <!-- Head Panel Lines -->
+            <path d="M245 78C268 118 268 164 252 214L246 276" stroke="#111216" stroke-width="2.5" opacity="0.7" />
+            <path d="M285 88C318 126 322 174 294 236" stroke="#f6c445" stroke-opacity="0.45" stroke-width="1.5" />
+
+            <!-- Glowing Blue Cyber Eye -->
+            <ellipse cx="206" cy="172" rx="14" ry="7" fill="#0b1b2b" />
+            <ellipse cx="204" cy="172" rx="9" ry="4.5" fill="#38bdf8" filter="url(#eyeGlow)" />
+            <circle cx="202" cy="172" r="2.2" fill="#e0f2fe" />
+
+            <!-- Ear Turbine / Audio Node -->
+            <circle cx="282" cy="174" r="34" fill="#121318" stroke="url(#earGold)" stroke-width="5" />
+            <circle cx="282" cy="174" r="21" fill="#1e1f26" stroke="#f6c445" stroke-opacity="0.65" stroke-width="2" />
+            <circle cx="282" cy="174" r="9" fill="#f6c445" opacity="0.9" />
+
+            <!-- Shoulder Gold Ring -->
+            <circle cx="332" cy="348" r="26" fill="#14151a" stroke="#f6c445" stroke-width="3" />
+            <circle cx="332" cy="348" r="10" fill="#f6c445" opacity="0.65" />
+
+            <defs>
+              <linearGradient id="headShell" x1="175" y1="80" x2="350" y2="270" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f8fafc" />
+                <stop offset="0.45" stop-color="#cbd5e1" />
+                <stop offset="0.82" stop-color="#334155" />
+                <stop offset="1" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="metalBody" x1="250" y1="285" x2="395" y2="415" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e2e8f0" />
+                <stop offset="0.55" stop-color="#475569" />
+                <stop offset="1" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="earGold" x1="248" y1="140" x2="316" y2="208" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffe082" />
+                <stop offset="1" stop-color="#b47b0c" />
+              </linearGradient>
+              <filter id="eyeGlow" x="180" y="150" width="48" height="44" filterUnits="userSpaceOnUse">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+          </svg>
+        </div>
+      </section>
+
+      <!-- THREE GLASSMORPHIC FEATURE CARDS -->
+      <section class="features-section" id="explore">
+        <div class="features-grid">
+          <!-- Card 1 -->
+          <div class="feature-card" data-modal="ai">
+            <div class="feature-left">
+              <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" />
+                  <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                </svg>
+              </div>
+              <div class="feature-text">
+                <h3>AI Innovation</h3>
+                <p>Discover the latest AI tools and intelligent technology.</p>
+              </div>
+            </div>
+            <div class="feature-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="feature-card" data-modal="tech">
+            <div class="feature-left">
+              <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M2 20h20M9.5 12.5L7.5 10l2-2.5M14.5 12.5l2-2.5-2-2.5" />
+                </svg>
+              </div>
+              <div class="feature-text">
+                <h3>Technology</h3>
+                <p>Explore digital innovation and the future of technology.</p>
+              </div>
+            </div>
+            <div class="feature-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="feature-card" data-modal="community">
+            <div class="feature-left">
+              <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                </svg>
+              </div>
+              <div class="feature-text">
+                <h3>Community</h3>
+                <p>Connect with people and share ideas with the world.</p>
+              </div>
+            </div>
+            <div class="feature-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-line"></div>
+      <div class="footer-copy">&copy; 2026 <span>TECHNOVA.</span> All rights reserved.</div>
+      <div class="footer-line right"></div>
+      <div class="socials">
+        <!-- YouTube -->
+        <a href="#youtube" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#facebook" aria-label="Facebook">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22 12a10 10 0 10-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0022 12z" />
+          </svg>
+        </a>
+        <!-- X -->
+        <a href="#x" aria-label="X">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.6 22H3.5l7.3-8.4L1 2h6.3l4.3 5.7L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z" />
+          </svg>
+        </a>
+        <!-- Discord -->
+        <a href="#discord" aria-label="Discord">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.3 4.4A19.7 19.7 0 0015.4 3l-.2.5c1.8.4 2.7 1 3.5 1.8a14.4 14.4 0 00-13.4 0C6.1 4.5 7 3.9 8.8 3.5L8.6 3a19.7 19.7 0 00-4.9 1.4C.5 9.1-.3 13.7.1 18.2a19.9 19.9 0 006 3l.8-1.1c-1.1-.4-2.1-.9-3-1.5l.7-.5c3.5 1.6 7.4 1.6 10.8 0l.7.5c-.9.6-1.9 1.1-3 1.5l.8 1.1a19.9 19.9 0 006-3c.5-5.2-.8-9.8-3.6-13.8zM8.5 15.4c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2zm7 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2z" />
+          </svg>
+        </a>
+        <div class="divider"></div>
+        <!-- Globe -->
+        <a href="#globe" aria-label="Language" style="color: var(--gold);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20" />
+          </svg>
+        </a>
       </div>
-    </div>
-
-    <hr style="border-color:#40331a;margin:25px 0">
-    <h2>Edit Profile</h2>
-    <label>Full Name</label>
-    <input id="fullName" placeholder="Your full name">
-    <label>Username</label>
-    <input id="username" placeholder="Choose a username">
-    <label>Profile Photo URL</label>
-    <input id="avatarUrl" placeholder="Paste an image link">
-    <label>About Me</label>
-    <textarea id="bio" placeholder="Tell people about yourself"></textarea>
-    <button onclick="saveProfile()">Save Profile</button>
-  </section>
-
-  <div id="message"></div>
-  <section id="community" class="card hidden">
-  <h2>TECHNOVA Community</h2>
-  <p>Share your ideas with the TECHNOVA community.</p>
-
-  <textarea id="postContent" placeholder="What is on your mind?"></textarea>
-    <input type="file" id="postImage" accept="image/*">
-
-  <button onclick="createPost()">Publish Post</button>
-
-  <hr style="border-color:#40331a;margin:25px 0">
-
-  <h2>Latest Posts</h2>
-  <div id="postsList">
-    <p>Loading posts...</p>
+    </footer>
   </div>
-  </section>
-</main>
 
-<footer>© 2026 TECHNOVA. All Rights Reserved.</footer>
+  <!-- JOIN US MODAL -->
+  <div class="modal-overlay" id="joinModal">
+    <div class="modal-box">
+      <button class="modal-close" data-close>&times;</button>
+      <h2>Join TECHNOVA.</h2>
+      <p>Create your free member profile to access AI tools, curated research, and our global builder community.</p>
+      <form id="joinForm">
+        <div class="form-group">
+          <label for="memberName">Full Name</label>
+          <input type="text" id="memberName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="memberEmail">Email Address</label>
+          <input type="email" id="memberEmail" placeholder="you@example.com" required />
+        </div>
+        <button type="submit" class="modal-submit">Create Account</button>
+        <div class="modal-success" id="joinSuccess">Welcome to TECHNOVA! Check your inbox for your invite.</div>
+      </form>
+    </div>
+  </div>
 
-<script>
-const SUPABASE_URL = "https://eeytfghjvbrrtodlujki.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gRMFWoWK3h3x6Q-IUPQNSA_tVP9OBvf";
+  <!-- FEATURE DETAIL MODAL -->
+  <div class="modal-overlay" id="featureModal">
+    <div class="modal-box">
+      <button class="modal-close" data-close>&times;</button>
+      <h2 id="featureModalTitle">Feature</h2>
+      <p id="featureModalDesc">Details here.</p>
+      <button class="modal-submit" data-close>Got it</button>
+    </div>
+  </div>
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+  <script>
+    // Floating Golden Particles Canvas
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
 
-function showSection(section) {
-  document.getElementById("profile").classList.add("hidden");
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("account").classList.add("hidden");
-  document.getElementById("profile").classList.add("hidden");
-  document.getElementById(section).classList.remove("hidden");
-}
-function openCommunity() {
-  showSection("community");
-  loadPosts();
-}
-  async function loadPosts() {
-  const list = document.getElementById("postsList");
-  list.textContent = "Loading posts...";
-
-  const { data: posts, error } = await supabaseClient
-    .from("posts")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    list.textContent = error.message;
-    return;
-  }
-
-  if (!posts.length) {
-    list.textContent = "No posts yet. Be the first to share!";
-    return;
-  }
-
-  const userIds = [...new Set(posts.map(post => post.user_id))];
-
-  const { data: profiles } = await supabaseClient
-    .from("profiles")
-    .select("id, username, full_name")
-    .in("id", userIds);
-
-  list.innerHTML = "";
-
-  for (const post of posts) {
-    const profile = profiles?.find(p => p.id === post.user_id);
-    const article = document.createElement("div");
-    article.className = "card";
-    article.style.marginTop = "15px";
-
-    const author = document.createElement("h3");
-    author.textContent = profile?.full_name || profile?.username || "TECHNOVA Member";
-
-    const content = document.createElement("p");
-    content.textContent = post.content;
-
-    if (post.image_url) {
-  const img = document.createElement("img");
-  img.src = post.image_url;
-  img.alt = "Post image";
-  img.style.maxWidth = "100%";
-  img.style.borderRadius = "10px";
-  img.style.marginTop = "10px";
-  article.append(author, content, img);
-} else {
-  article.append(author, content);
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
-    const likeButton = document.createElement("button");
-likeButton.textContent = "❤️ Like";
-likeButton.onclick = () => toggleLike(post.id);
-article.appendChild(likeButton);
 
-const commentButton = document.createElement("button");
-commentButton.textContent = "💬 Comment";
-commentButton.onclick = () => addComment(post.id);
-article.appendChild(commentButton);
-    list.appendChild(article);
-    const { count: likeCount } = await supabaseClient.from("likes").select("*", { count: "exact", head: true }).eq("post_id", post.id);
-    const likeCountText = document.createElement("p");
-likeCountText.textContent = `❤️ ${likeCount || 0} Likes`;
-article.appendChild(likeCountText);
-  }
-}
+    function createParticles() {
+      particles = Array.from({ length: 52 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        alpha: Math.random() * 0.65 + 0.2
+      }));
+    }
 
-async function createPost() {
-  const content = document.getElementById("postContent").value.trim();
-  const imageFile = document.getElementById("postImage").files[0];
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
 
-  if (!content) {
-    message("Please write something first.");
-    return;
-  }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(246, 196, 69, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateParticles);
+    }
 
-  const { data: { user } } = await supabaseClient.auth.getUser();
-
-  if (!user) {
-    message("Please login to publish a post.");
-    return;
-  }
-
-  let imageUrl = null;
-
-if (imageFile) {
-  const fileExt = imageFile.name.split(".").pop();
-  const fileName = `${user.id}/${Date.now()}.${fileExt}`;
-
-  const { error: uploadError } = await supabaseClient.storage
-    .from("technova-images")
-    .upload(fileName, imageFile);
-
-  if (uploadError) {
-    message(uploadError.message);
-    return;
-  }
-
-  const { data } = supabaseClient.storage
-    .from("technova-images")
-    .getPublicUrl(fileName);
-
-  imageUrl = data.publicUrl;
-}
-
-const { error } = await supabaseClient
-  .from("posts")
-  .insert({ user_id: user.id, content, image_url: imageUrl });
-
-  if (error) {
-    message(error.message);
-    return;
-  }
-
-  document.getElementById("postContent").value = "";
-  message("Your post has been published!");
-  loadPosts();
-}
-
-function message(text) {
-  document.getElementById("message").textContent = text;
-}
-
-  async function toggleLike(postId) {
-  const { data: { user } } = await supabaseClient.auth.getUser();
-
-  if (!user) {
-    message("Please login first.");
-    return;
-  }
-
-  const { data: existing } = await supabaseClient
-    .from("likes")
-    .select("id")
-    .eq("post_id", postId)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (existing) {
-    await supabaseClient
-      .from("likes")
-      .delete()
-      .eq("id", existing.id);
-  } else {
-    await supabaseClient
-      .from("likes")
-      .insert({ post_id: postId, user_id: user.id });
-  }
-
-  loadPosts();
-}
-
-async function addComment(postId) {
-  const { data: { user } } = await supabaseClient.auth.getUser();
-
-  if (!user) {
-    message("Please login first.");
-    return;
-  }
-
-  const content = prompt("Write your comment:");
-
-  if (!content || !content.trim()) return;
-
-  const { error } = await supabaseClient
-    .from("comments")
-    .insert({
-      post_id: postId,
-      user_id: user.id,
-      content: content.trim()
+    resizeCanvas();
+    createParticles();
+    animateParticles();
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      createParticles();
     });
 
-  if (error) {
-    message(error.message);
-    return;
-  }
+    // Navbar Active Pill Switching & Mobile Menu
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
 
-  message("Comment added successfully!");
-  loadPosts();
-}
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
 
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.querySelectorAll("a").forEach((l) => l.classList.remove("active"));
+        link.classList.add("active");
+        navLinks.classList.remove("open");
+      });
+    });
 
-async function signup() {
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
+    // Join Modal
+    const joinModal = document.getElementById("joinModal");
+    const openJoinModal = document.getElementById("openJoinModal");
+    const joinForm = document.getElementById("joinForm");
+    const joinSuccess = document.getElementById("joinSuccess");
 
-  if (!name || !email || !password) {
-    message("Please complete all fields.");
-    return;
-  }
+    openJoinModal.addEventListener("click", () => {
+      joinSuccess.style.display = "none";
+      joinForm.reset();
+      joinModal.classList.add("open");
+    });
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: name },
-      emailRedirectTo: "https://suldaan66.github.io/technova/"
-    }
-  });
+    joinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      joinSuccess.style.display = "block";
+      setTimeout(() => {
+        joinModal.classList.remove("open");
+      }, 1500);
+    });
 
-  if (error) {
-    message(error.message);
-    return;
-  }
+    // Explore button smooth scroll
+    document.getElementById("exploreBtn").addEventListener("click", () => {
+      document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
+    });
 
-  if (data.session) {
-    message("Account created successfully!");
-    await loadProfile();
-  } else {
-    message("Account created! Please check your email and confirm your account.");
-  }
-}
+    // Feature Card Modals
+    const featureData = {
+      ai: {
+        title: "AI Innovation",
+        desc: "Explore next-generation generative models, autonomous workflows, and intelligent tools designed to accelerate your creativity and engineering."
+      },
+      tech: {
+        title: "Technology",
+        desc: "Stay ahead with deep dives into modern web architecture, edge computing, robotics, and emerging digital infrastructure."
+      },
+      community: {
+        title: "Community",
+        desc: "Collaborate with developers, designers, and researchers worldwide. Share prototypes, join weekly discussions, and build the future together."
+      }
+    };
 
-async function login() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+    const featureModal = document.getElementById("featureModal");
+    const featureModalTitle = document.getElementById("featureModalTitle");
+    const featureModalDesc = document.getElementById("featureModalDesc");
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+    document.querySelectorAll(".feature-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const info = featureData[card.dataset.modal];
+        if (!info) return;
+        featureModalTitle.textContent = info.title;
+        featureModalDesc.textContent = info.desc;
+        featureModal.classList.add("open");
+      });
+    });
 
-  if (error) {
-    message(error.message);
-  } else {
-    message("Welcome back to TECHNOVA!");
-    await loadProfile();
-  }
-}
+    // Close modals
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        joinModal.classList.remove("open");
+        featureModal.classList.remove("open");
+      });
+    });
 
-async function loadProfile() {
-  const { data: { user }, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !user) {
-    showSection("account");
-    return;
-  }
-
-  document.getElementById("logoutButton").classList.remove("hidden");
-  document.getElementById("displayEmail").textContent = user.email;
-
-  const { data, error } = await supabaseClient
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    message(error.message);
-    return;
-  }
-
-  const profile = data || {};
-
-  document.getElementById("fullName").value =
-    profile.full_name || user.user_metadata?.full_name || "";
-
-  document.getElementById("username").value =
-    profile.username || "";
-
-  document.getElementById("avatarUrl").value =
-    profile.avatar_url || "";
-
-  document.getElementById("bio").value =
-    profile.bio || "";
-
-  document.getElementById("displayName").textContent =
-    profile.full_name || user.user_metadata?.full_name || "My Profile";
-
-  if (profile.avatar_url) {
-    document.getElementById("avatar").src = profile.avatar_url;
-  }
-
-  showSection("profile");
-}
-
-async function saveProfile() {
-  const { data: { user }, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !user) {
-    message("Please login first.");
-    return;
-  }
-
-  const profile = {
-    id: user.id,
-    full_name: document.getElementById("fullName").value.trim(),
-    username: document.getElementById("username").value.trim() || null,
-    avatar_url: document.getElementById("avatarUrl").value.trim(),
-    bio: document.getElementById("bio").value.trim()
-  };
-
-  const { error } = await supabaseClient
-    .from("profiles")
-    .upsert(profile, { onConflict: "id" });
-
-  if (error) {
-    message(error.message);
-    return;
-  }
-
-  document.getElementById("displayName").textContent =
-    profile.full_name || "My Profile";
-
-  document.getElementById("avatar").src =
-    profile.avatar_url ||
-    "https://placehold.co/100x100/111111/d6ad50?text=TN";
-
-  message("Your profile has been saved successfully!");
-}
-
-async function logout() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    message(error.message);
-    return;
-  }
-
-  document.getElementById("logoutButton").classList.add("hidden");
-  showSection("home");
-  message("You have logged out.");
-}
-
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (session) {
-    loadProfile();
-  } else {
-    document.getElementById("logoutButton").classList.add("hidden");
-    showSection("home");
-  }
-});
-
-loadProfile();
-</script>
+    document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove("open");
+        }
+      });
+    });
+  </script>
 </body>
 </html>
